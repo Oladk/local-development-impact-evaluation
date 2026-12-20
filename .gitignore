@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+node_modules/
+scripts/support/node_modules/
+livrables/_*_tmp/
+livrables/contenu_support.json
+~$*
+data/raw/
+data/clean/
+data/sources/
+scripts/*.local.txt

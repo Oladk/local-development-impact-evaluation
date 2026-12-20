@@ -1,0 +1,289 @@
+{
+ "meta": {
+  "title": "Un programme de développement local a-t-il marché ? Du cadre de résultats à l'évaluation d'impact",
+  "author": "Ronald Oladé Dossou-Kohi",
+  "footer": "Évaluation d'un programme de développement local | Données réelles et publiques | Étude de cas"
+ },
+ "slides": [
+  {
+   "type": "title",
+   "title": "Un programme de développement local\na-t-il marché ?",
+   "subtitle": "Du cadre de résultats à l'évaluation d'impact : 236 villages, 2005-2009, groupe témoin tiré au sort",
+   "note": "Pour : Direction d'une agence de développement qui envisage d'étendre un programme (mission fictive). Données réelles et publiques. 20 décembre 2026."
+  },
+  {
+   "type": "stats",
+   "title": "Du concret, oui ; un changement de fonctionnement des villages, non",
+   "stats": [
+    {
+     "value": "+1,0",
+     "label": "équipement en état de marche par village (2,5 chez les témoins)",
+     "tone": "bon"
+    },
+    {
+     "value": "+0,38",
+     "label": "écart-type sur la situation économique des ménages",
+     "tone": "bon"
+    },
+    {
+     "value": "0,03",
+     "label": "écart-type sur 154 indicateurs de fonctionnement : pas d'effet net",
+     "tone": "neutre"
+    },
+    {
+     "value": "8 900 $",
+     "label": "par équipement en plus, animation et gestion comprises (4 600 $ de subvention seule)",
+     "tone": "bleu"
+    }
+   ],
+   "takeaway": "Le programme produit ce qu'il construit. Il ne change pas, pendant sa durée, la façon dont un village décide.",
+   "source": "Source : enquêtes de 2005 et 2009 dans 236 villages (Casey, Glennerster et Miguel, 3ie Dataverse) ; calculs de l'auteur."
+  },
+  {
+   "type": "process",
+   "title": "Le cadre de résultats : deux branches qui partent de la mise en place",
+   "hSize": 13,
+   "tSize": 11,
+   "steps": [
+    {
+     "h": "1. Mise en place",
+     "t": "Comité, plan de village, compte bancaire. Indicateur : part des villages avec un comité."
+    },
+    {
+     "h": "2. Produits",
+     "t": "Équipements collectifs. Indicateur : nombre en état de marche, sur 12, constaté par l'enquêteur."
+    },
+    {
+     "h": "3. Effets économiques",
+     "t": "Plus d'activité. Indicateur : produits courants vendus au village, sur 10."
+    },
+    {
+     "h": "4. Gouvernance locale",
+     "t": "Agir ensemble, inclure, faire confiance. Indicateur : femmes qui parlent en réunion, comptées."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "title": "Les niveaux 1 à 3 sont atteints, le niveau 4 ne l'est pas",
+   "header": [
+    "Niveau",
+    "Indicateur",
+    "Témoins 2009",
+    "Effet",
+    "Lecture"
+   ],
+   "rows": [
+    [
+     "Mise en place",
+     "Le village a un comité de développement",
+     "46 %",
+     "+40 pts",
+     "Effet positif net"
+    ],
+    [
+     "Mise en place",
+     "Le village a un plan de développement",
+     "62 %",
+     "+30 pts",
+     "Effet positif net"
+    ],
+    [
+     "Mise en place",
+     "Le village a un compte bancaire",
+     "8 %",
+     "+71 pts",
+     "Effet positif net"
+    ],
+    [
+     "Produits",
+     "Équipements collectifs en état de marche",
+     "2,52",
+     "+1,02",
+     "Effet positif net"
+    ],
+    [
+     "Produits",
+     "Latrine publique en état de marche",
+     "46 %",
+     "+21 pts",
+     "Effet positif net"
+    ],
+    [
+     "Produits",
+     "Banque de semences",
+     "17 %",
+     "+17 pts",
+     "Effet positif net"
+    ],
+    [
+     "Effets",
+     "Produits courants vendus au village",
+     "4,45",
+     "+0,57",
+     "Effet positif net"
+    ],
+    [
+     "Effets",
+     "Score de biens des ménages",
+     "−0,16",
+     "+0,30",
+     "Effet positif net"
+    ],
+    [
+     "Effets",
+     "Revenu monétaire déclaré sur un an",
+     "746,94",
+     "−28,34",
+     "Pas d'effet mesurable"
+    ],
+    [
+     "Gouvernance locale",
+     "Le village utilise un bon d'achat qui demande sa propre contribution",
+     "54 %",
+     "−2 pts",
+     "Pas d'effet mesurable"
+    ],
+    [
+     "Gouvernance locale",
+     "Femmes qui prennent la parole en réunion",
+     "1,88",
+     "−0,20",
+     "Pas d'effet mesurable"
+    ],
+    [
+     "Gouvernance locale",
+     "Fait confiance aux élus locaux",
+     "39 %",
+     "+1 pt",
+     "Pas d'effet mesurable"
+    ]
+   ],
+   "colW": [
+    1.5,
+    3.6,
+    1.15,
+    1.05,
+    1.7
+   ],
+   "levelCols": [
+    4
+   ],
+   "fontSize": 9,
+   "source": "Source : enquêtes de 2005 et 2009 dans 236 villages (Casey, Glennerster et Miguel, 3ie Dataverse) ; calculs de l'auteur. Effet en points de pourcentage pour une part."
+  },
+  {
+   "type": "image",
+   "title": "Le tirage au sort a donné deux groupes comparables en 2005",
+   "image": "D:\\Projets\\10_Portfolio\\etudes_de_cas\\local-development-impact-evaluation\\figures\\sans_titre\\05_equilibre_2005.png",
+   "ratio": 0.525,
+   "heading": "Pourquoi on peut conclure",
+   "bullets": [
+    "17 caractéristiques comparées",
+    "Aucun écart significatif (plus petite p-valeur : 0,17)",
+    "Une différence en 2009 vient du programme ou du hasard, que la p-valeur mesure"
+   ],
+   "alt": "Équilibre de départ",
+   "boxSize": 12,
+   "source": "Source : enquêtes de 2005 et 2009 dans 236 villages (Casey, Glennerster et Miguel, 3ie Dataverse) ; calculs de l'auteur."
+  },
+  {
+   "type": "image",
+   "title": "Équipements et économie progressent ; aucun effet mesurable sur le fonctionnement des villages",
+   "image": "D:\\Projets\\10_Portfolio\\etudes_de_cas\\local-development-impact-evaluation\\figures\\sans_titre\\01_effets_par_question.png",
+   "ratio": 0.55,
+   "heading": "12 questions fixées avant l'analyse",
+   "bullets": [
+    "Mise en place : 0,70",
+    "Équipements : 0,20",
+    "Économie : 0,38",
+    "Participation à la vie publique : 0,09, disparaît après correction"
+   ],
+   "alt": "Effets par question",
+   "boxSize": 12,
+   "source": "Source : enquêtes de 2005 et 2009 dans 236 villages (Casey, Glennerster et Miguel, 3ie Dataverse) ; calculs de l'auteur."
+  },
+  {
+   "type": "image",
+   "title": "L'avant-après se trompe : 35 « effets » contre 6 avec un groupe témoin",
+   "image": "D:\\Projets\\10_Portfolio\\etudes_de_cas\\local-development-impact-evaluation\\figures\\sans_titre\\02_trois_methodes.png",
+   "ratio": 0.525,
+   "heading": "La méthode compte",
+   "bullets": [
+    "Confiance envers les élus : −22 points partout, pas à cause du programme",
+    "Comité de développement : effet réel de 34 points",
+    "Le suivi seul ne mesure pas l'impact"
+   ],
+   "alt": "Trois méthodes",
+   "boxSize": 12,
+   "source": "Source : enquêtes de 2005 et 2009 dans 236 villages (Casey, Glennerster et Miguel, 3ie Dataverse) ; calculs de l'auteur."
+  },
+  {
+   "type": "image",
+   "title": "Sur 154 indicateurs d'institutions, 3 seulement résistent à la correction",
+   "image": "D:\\Projets\\10_Portfolio\\etudes_de_cas\\local-development-impact-evaluation\\figures\\sans_titre\\04_tests_multiples.png",
+   "ratio": 0.475,
+   "heading": "Tests multiples",
+   "bullets": [
+    "22 significatifs à 5 %, contre environ 8 par hasard",
+    "Dont 5 de mise en place et 5 dans le mauvais sens",
+    "Les 3 restants : liés directement aux projets financés",
+    "Aucun comportement ne résiste"
+   ],
+   "alt": "Tests multiples",
+   "boxSize": 12,
+   "source": "Source : enquêtes de 2005 et 2009 dans 236 villages (Casey, Glennerster et Miguel, 3ie Dataverse) ; calculs de l'auteur."
+  },
+  {
+   "type": "image",
+   "title": "Environ 8 900 dollars par équipement en plus, animation et gestion comprises",
+   "image": "D:\\Projets\\10_Portfolio\\etudes_de_cas\\local-development-impact-evaluation\\figures\\sans_titre\\06_equipements.png",
+   "ratio": 0.425,
+   "heading": "Coût",
+   "bullets": [
+    "4 667 $ de subvention par village",
+    "Plus 94 cents d'animation et de gestion par dollar (budget publié)",
+    "Fourchette à 95 % : 6 400 à 14 900 $",
+    "Majorant : l'argent a aussi financé des formations"
+   ],
+   "alt": "Équipements",
+   "boxSize": 12,
+   "source": "Source : enquêtes de 2005 et 2009 dans 236 villages (Casey, Glennerster et Miguel, 3ie Dataverse) ; calculs de l'auteur."
+  },
+  {
+   "type": "bullets",
+   "title": "Quatre recommandations",
+   "bullets": [
+    {
+     "text": "Étendre le programme pour ses résultats concrets, avec une cible réaliste.",
+     "bold": true
+    },
+    {
+     "text": "Ne pas promettre un changement de gouvernance locale avec ce seul programme.",
+     "bold": true
+    },
+    {
+     "text": "Écrire le cadre de résultats et le plan d'analyse avant de commencer.",
+     "bold": true
+    },
+    {
+     "text": "Évaluer l'extension avec un groupe de comparaison.",
+     "bold": true
+    }
+   ],
+   "source": "Le détail de chaque recommandation est dans la note et le rapport."
+  },
+  {
+   "type": "bullets",
+   "title": "Limites : ce que cette étude ne dit pas",
+   "bullets": [
+    "Deux districts d'un pays sortant de guerre, de 2005 à 2009",
+    "Effets mesurés à la fin du programme, un à deux ans après les fonds",
+    "Coût approché : part d'animation et de gestion de tout le budget",
+    "Cadre de résultats reconstruit à partir des questions d'évaluation",
+    "Étude de cas : lecteur fictif, aucune position officielle"
+   ],
+   "source": "Voir le rapport complet pour les tests et les tableaux."
+  }
+ ]
+}
