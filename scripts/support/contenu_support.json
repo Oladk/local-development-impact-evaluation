@@ -22,7 +22,7 @@
     },
     {
      "value": "+0,38",
-     "label": "écart-type sur la situation économique des ménages",
+     "label": "écart-type sur l'indice économique (0,14 sans le compte bancaire et les formations du programme)",
      "tone": "bon"
     },
     {
@@ -31,12 +31,12 @@
      "tone": "neutre"
     },
     {
-     "value": "8 900 $",
-     "label": "par équipement en plus, animation et gestion comprises (4 600 $ de subvention seule)",
+     "value": "9 800 $",
+     "label": "par équipement en plus, tout le budget compris (4 600 $ de subvention seule)",
      "tone": "bleu"
     }
    ],
-   "takeaway": "Le programme produit ce qu'il construit. Il ne change pas, pendant sa durée, la façon dont un village décide.",
+   "takeaway": "Le programme laisse des équipements qui durent. Il change très peu la façon dont un village décide.",
    "source": "Source : enquêtes de 2005 et 2009 dans 236 villages (Casey, Glennerster et Miguel, 3ie Dataverse) ; calculs de l'auteur."
   },
   {
@@ -65,7 +65,7 @@
   },
   {
    "type": "table",
-   "title": "Les niveaux 1 à 3 sont atteints, le niveau 4 ne l'est pas",
+   "title": "Mise en place et équipements progressent, l'économie en partie, la gouvernance non",
    "header": [
     "Niveau",
     "Indicateur",
@@ -170,7 +170,7 @@
     4
    ],
    "fontSize": 9,
-   "source": "Source : enquêtes de 2005 et 2009 dans 236 villages (Casey, Glennerster et Miguel, 3ie Dataverse) ; calculs de l'auteur. Effet en points de pourcentage pour une part."
+   "source": "Douze indicateurs choisis après coup pour illustrer ; liste complète : 7 sur 18 progressent pour les équipements, 7 sur 15 pour l'économie. Source : enquêtes de 2005 et 2009 dans 236 villages (Casey, Glennerster et Miguel, 3ie Dataverse) ; calculs de l'auteur."
   },
   {
    "type": "image",
@@ -192,7 +192,7 @@
    "title": "Équipements et économie progressent ; aucun effet mesurable sur le fonctionnement des villages",
    "image": "D:\\Projets\\10_Portfolio\\etudes_de_cas\\local-development-impact-evaluation\\figures\\sans_titre\\01_effets_par_question.png",
    "ratio": 0.55,
-   "heading": "12 questions fixées avant l'analyse",
+   "heading": "11 questions fixées avant, 1 ajoutée ensuite",
    "bullets": [
     "Mise en place : 0,70",
     "Équipements : 0,20",
@@ -205,13 +205,14 @@
   },
   {
    "type": "image",
-   "title": "L'avant-après se trompe : 35 « effets » contre 6 avec un groupe témoin",
+   "title": "L'avant-après se trompe : 35 « effets » sans témoins, 12 avec",
    "image": "D:\\Projets\\10_Portfolio\\etudes_de_cas\\local-development-impact-evaluation\\figures\\sans_titre\\02_trois_methodes.png",
    "ratio": 0.525,
    "heading": "La méthode compte",
    "bullets": [
     "Confiance envers les élus : −22 points partout, pas à cause du programme",
     "Comité de développement : effet réel de 34 points",
+    "Double différence, moins précise : 6 effets",
     "Le suivi seul ne mesure pas l'impact"
    ],
    "alt": "Trois méthodes",
@@ -236,14 +237,14 @@
   },
   {
    "type": "image",
-   "title": "Environ 8 900 dollars par équipement en plus, animation et gestion comprises",
+   "title": "Environ 9 800 dollars par équipement en plus, tout le budget compris",
    "image": "D:\\Projets\\10_Portfolio\\etudes_de_cas\\local-development-impact-evaluation\\figures\\sans_titre\\06_equipements.png",
    "ratio": 0.425,
    "heading": "Coût",
    "bullets": [
     "4 667 $ de subvention par village",
-    "Plus 94 cents d'animation et de gestion par dollar (budget publié)",
-    "Fourchette à 95 % : 6 400 à 14 900 $",
+    "Plus 5 325 $ d'animation, de gestion et de suivi (budget publié)",
+    "Fourchette à 95 % : 7 000 à 16 400 $",
     "Majorant : l'argent a aussi financé des formations"
    ],
    "alt": "Équipements",
@@ -255,7 +256,7 @@
    "title": "Quatre recommandations",
    "bullets": [
     {
-     "text": "Étendre le programme pour ses résultats concrets, avec une cible réaliste.",
+     "text": "Étendre le programme si le but est d'équiper les villages, après avoir comparé son coût.",
      "bold": true
     },
     {
@@ -278,8 +279,8 @@
    "title": "Limites : ce que cette étude ne dit pas",
    "bullets": [
     "Deux districts d'un pays sortant de guerre, de 2005 à 2009",
-    "Effets mesurés à la fin du programme, un à deux ans après les fonds",
-    "Coût approché : part d'animation et de gestion de tout le budget",
+    "Effets de 2009. En 2016, selon les mêmes chercheurs : équipements toujours là, un tiers du gain économique perdu, gouvernance presque inchangée",
+    "Coût approché, sans comparaison avec une construction directe",
     "Cadre de résultats reconstruit à partir des questions d'évaluation",
     "Étude de cas : lecteur fictif, aucune position officielle"
    ],

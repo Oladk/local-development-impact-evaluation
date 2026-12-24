@@ -32,7 +32,7 @@ g1 <- ggplot(h, aes(effet, lab, colour = statut)) + geom_vline(xintercept = 0, c
   geom_errorbarh(aes(xmin = bas, xmax = haut), height = 0, linewidth = 0.8) + geom_point(size = 2.6) +
   geom_text(aes(x = haut + 0.015, label = dec(effet, 2)), hjust = 0, size = 3, show.legend = FALSE) +
   scale_colour_manual(values = c("Effet net, même après correction" = VERT, "Pas d'effet net" = BLEU)) +
-  scale_x_continuous(labels = function(x) dec(x, 1), expand = expansion(mult = c(0.03, 0.12))) +
+  scale_x_continuous(breaks = seq(0, 0.8, 0.2), labels = function(x) dec(x, 1), expand = expansion(mult = c(0.03, 0.12))) +
   labs(title = paste0("Le programme a produit des équipements (", dec(h$effet[h$hypothese == "H2"], 2), " écart-type) et de l'activité économique (",
                       dec(h$effet[h$hypothese == "H3"], 2), "), sans changer le fonctionnement des villages (", dec(fb$effet, 2), ")"),
        subtitle = "Effet moyen par question, en écarts-types des villages témoins, avec intervalle de confiance à 95 %. Données de 2009, 236 villages.",
@@ -115,9 +115,9 @@ g6 <- ggplot(e6, aes(groupe, v, fill = groupe)) + geom_col(width = 0.55) +
   geom_text(aes(label = dec(v, 1)), vjust = -0.4, size = 3.6, colour = "#444444") +
   scale_fill_manual(values = c(GRIS, BLEU), guide = "none") + scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
   labs(title = paste0("Un équipement de plus en état de marche par village : environ ", dec(round(cout$cout_par_equipement, -2), 0),
-                      " dollars de subvention, ", dec(round(cout$cout_complet_par_equipement, -2), 0), " avec l'animation et la gestion"),
+                      " dollars de subvention, ", dec(round(cout$cout_complet_par_equipement, -2), 0), " avec l'animation, la gestion et le suivi"),
        subtitle = "Nombre moyen d'équipements collectifs en état de marche sur 12, en 2009 (école, poste de santé, puits, aire de séchage, latrine...).",
        x = NULL, y = "Équipements en état de marche",
-       caption = paste(SRC, "Valeur du programme : témoins plus effet estimé avec le tirage au sort. Subvention : 4 667 dollars par village ; animation et gestion : 94 cents par dollar de subvention (budget publié).")) + theme_etude
+       caption = paste(SRC, "Valeur du programme : témoins plus effet estimé avec le tirage au sort. Subvention : 4 667 dollars par village ; animation, gestion et suivi : 1,14 dollar par dollar de subvention (budget publié).")) + theme_etude
 sauve(g6, "06_equipements.png", 4.0)
 cat("Figures écrites.\n")

@@ -55,6 +55,16 @@ h12 <- res$hypothese %in% names(HYPOTHESES)
 res$p_corrige <- NA
 res$p_corrige[h12] <- p.adjust(res$p[h12], "BH")
 
+# Sensibilité de l'indice économique : sans le compte bancaire et les formations, apportés par le programme lui-même
+h3_sans <- function(retires) {
+  fin$z <- indice(setdiff(c(L$p3, L$e3), retires))
+  mco(as.formula(paste("z", spec)), fin)
+}
+sensib <- rbind(cbind(version = "complet", h3_sans(character(0))),
+                cbind(version = "sans_compte", h3_sans("bank_acct")),
+                cbind(version = "sans_compte_ni_formations", h3_sans(c("bank_acct", "training"))))
+write.csv(sensib, file.path(TAB, "02d_economie_sensibilite.csv"), row.names = FALSE)
+
 # ---------------------------------------------------------------- 2c. Même indice avec les données de 2005 quand elles existent
 # Pour un indicateur mesuré deux fois, l'effet est une double différence (évolution du groupe programme moins
 # évolution du groupe témoin) ; pour un indicateur mesuré en 2009 seulement, c'est la comparaison de 2009.

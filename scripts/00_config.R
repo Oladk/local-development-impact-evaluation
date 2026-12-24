@@ -17,7 +17,7 @@ BLEU <- "#1F4E79"; ROUGE <- "#C0392B"; VERT <- "#2E7D4F"; GRIS <- "#9AA5B1"; CLA
 # Montant versé à chaque village du programme (rapport d'évaluation, section 2 : 14 millions de leones, 4 667 dollars)
 SUBVENTION_USD <- 4667
 
-# Les 12 questions d'évaluation écrites avant l'analyse (plan d'analyse des auteurs), en français simple
+# Les 12 questions d'évaluation : 11 écrites avant l'analyse (plan des auteurs), la mise en place (H1) ajoutée à la rédaction
 HYPOTHESES <- c(
   H1  = "Le programme est bien mis en place",
   H2  = "Plus d'équipements collectifs en état de marche",

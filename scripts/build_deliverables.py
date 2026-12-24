@@ -93,6 +93,10 @@ tm = rd("03d_tests_multiples.csv")
 tmA, tmB = tm.iloc[0], tm.iloc[1]
 co = rd("03e_cout.csv").iloc[0]
 cadre = rd("04_cadre_resultats.csv")
+sens = rd("02d_economie_sensibilite.csv").set_index("version").effet
+h3_net, h3_sans_compte = sens["sans_compte_ni_formations"], sens["sans_compte"]
+frais_dollar = co.frais_pct / 100  # dollars d'animation, de gestion et de suivi par dollar de subvention
+suivi_village = co.cout_complet_par_village - co.subvention_par_village
 
 fa, fb = ix.loc["Famille A"], ix.loc["Famille B"]
 h1, h2, h3, h10 = ix.loc["H1"], ix.loc["H2"], ix.loc["H3"], ix.loc["H10"]
@@ -114,37 +118,36 @@ def pts(x):
 # ------------------------------------------------------------------ textes communs
 TITRE = "Un programme de développement local a-t-il marché ? Du cadre de résultats à l'évaluation d'impact"
 BREF = (f"Le programme a tenu sa promesse sur le concret : {fr(eq_effet)} équipement collectif de plus en état de marche par village "
-        f"({fr(eq_temoin)} chez les villages témoins) et une meilleure situation économique ({fr(h3.effet, 2)} écart-type). "
-        f"Il n'a pas eu d'effet mesurable sur la façon dont les villages se gouvernent : {fr(fb.effet, 2)} écart-type en moyenne sur {int(fb.nb_indicateurs)} indicateurs, "
-        f"non significatif. Un simple avant-après aurait conduit à des conclusions fausses.")
+        f"({fr(eq_temoin)} chez les villages témoins) et un peu plus d'activité économique. "
+        "En 2009, il n'avait pas d'effet mesurable sur la façon dont les villages se gouvernent. En 2016, les mêmes chercheurs ont retrouvé l'avance en équipements ; "
+        "l'effet sur la gouvernance restait très faible. Sans groupe témoin, on aurait conclu autrement.")
 
 CONSTATS = [
     ("Les équipements et l'économie progressent nettement.",
-     f"Effet moyen de {fr(h2.effet, 2)} écart-type sur les équipements et de {fr(h3.effet, 2)} sur la situation économique des ménages, "
-     f"bien au-delà du hasard (p < 0,001). Sur 12 types d'équipements, les villages du programme en ont {fr(eq_temoin + eq_effet)} en état de marche contre {fr(eq_temoin)}."),
+     f"Équipements : {fr(h2.effet, 2)} écart-type. Économie : {fr(h3.effet, 2)}, mais {fr(h3_net, 2)} sans le compte bancaire et les formations apportés par le programme. "
+     f"Sur 12 types d'équipements, les villages du programme en ont {fr(eq_temoin + eq_effet)} en état de marche contre {fr(eq_temoin)}."),
     ("Aucun effet mesurable sur le fonctionnement des villages.",
      f"Action collective, place des femmes et des jeunes, confiance, pouvoir des chefs : aucun effet net. Sur {int(tmB.nb_tests)} indicateurs, "
      f"{int(tmB.signif_5pc)} semblent bouger contre {fr(tmB.attendus_par_hasard, 0)} attendus par hasard ; après correction il en reste {int(tmB.signif_apres_correction)}, tous liés directement aux projets financés."),
     ("L'avant-après aurait trompé le décideur.",
      f"Sans groupe témoin, la confiance envers les élus semble chuter de {pts(-tl.avant_apres)} points à cause du programme ; elle a baissé autant ailleurs. "
-     f"Sur {int(rs.nb_indicateurs)} indicateurs mesurés deux fois, l'avant-après trouve {int(rs.avant_apres_signif)} effets, la double différence {int(rs.double_diff_signif)}."),
-    (f"Environ {mil(cc)} dollars par équipement en plus, animation comprise.",
-     f"Subvention de {ent(co.subvention_par_village)} dollars par village (environ {ent(co.subvention_par_menage)} par ménage). Le budget publié ajoute "
-     f"{fr(co.frais_pct, 0)} cents d'animation et de gestion par dollar de subvention. Soit {mil(co.cout_par_equipement)} dollars de subvention et {mil(cc)} en tout par équipement en plus, un majorant."),
+     f"Sur {int(rs.nb_indicateurs)} indicateurs, l'avant-après trouve {int(rs.avant_apres_signif)} effets, la comparaison avec les témoins en 2009 en trouve {int(rs.comparaison_2009_signif)}, la double différence, moins précise, {int(rs.double_diff_signif)}."),
+    (f"Environ {mil(cc)} dollars par équipement en plus, tout le budget compris.",
+     f"Un village coûte environ {mil(co.cout_complet_par_village)} dollars : {ent(co.subvention_par_village)} de subvention, {ent(suivi_village)} d'animation, de gestion et de suivi."),
 ]
 RECO = [
-    ("Étendre le programme pour ses résultats concrets, avec une cible réaliste.",
-     f"Viser environ un équipement de plus en état de marche par village, pour environ {mil(co.cout_complet_par_village)} dollars par village tout compris. L'essai a testé la subvention avec l'animation : alléger l'animation demande d'abord un test sur des villages tirés au sort."),
+    ("Étendre le programme si le but est d'équiper les villages, après avoir comparé son coût.",
+     f"Viser un équipement de plus par village, pour environ {mil(co.cout_complet_par_village)} dollars. L'étude ne dit pas si une construction directe coûterait moins cher : demander ce prix avant de signer."),
     ("Ne pas promettre un changement de gouvernance locale avec ce seul programme.",
-     "Si l'inclusion des femmes ou l'action collective est un objectif, la tester à part, avec ses propres moyens et sa propre mesure."),
+     "Sept ans plus tard, l'effet restait très faible. Si l'inclusion des femmes ou l'action collective est un objectif, tester une autre approche, avec sa propre mesure."),
     ("Écrire le cadre de résultats et le plan d'analyse avant de commencer.",
      "Dix à quinze indicateurs, leur valeur de départ, leur cible et la liste des indicateurs principaux : c'est ce qui évite de « chercher jusqu'à trouver »."),
     ("Évaluer l'extension avec un groupe de comparaison.",
-     "Tirer au sort l'ordre d'entrée des villages (tous finissent par recevoir le programme). À défaut, mesurer avant et après dans des zones comparables."),
+     "Tirer au sort l'ordre d'entrée des villages (tous finissent par recevoir le programme). Garder des témoins assez longtemps pour mesurer l'effet durable."),
 ]
 BASE = (f"236 villages de deux districts de Sierra Leone, dont 118 tirés au sort pour recevoir le programme (2005-2009). Enquêtes ménages et villages en 2005 et 2009, "
         f"et mises en situation observées par les enquêteurs. Effets publiés dans l'article d'origine retrouvés au millième près. "
-        "Effets mesurés à la fin du programme, un à deux ans après l'arrivée des fonds ; ils valent pour des villages semblables. Étude de cas : le lecteur est fictif.")
+        "Effets de 2009, un à deux ans après l'arrivée des fonds ; suite de 2016 : Casey, Glennerster, Miguel et Voors (2023), non recalculée. Ils valent pour des villages semblables. Étude de cas : le lecteur est fictif.")
 
 # ------------------------------------------------------------------ outils HTML
 CSS = """
@@ -304,22 +307,22 @@ Données réelles et publiques. Étude de cas : le lecteur est fictif, aucun tex
 <h3>4.1 Du concret, oui ; un changement de fonctionnement, non</h3>
 {fig('01_effets_par_question.png', 'Figure 2. Effet moyen du programme par question, en écarts-types, avec intervalle de confiance à 95 %.')}
 {t_ix}
-<p>Le programme a été mis en place comme prévu (effet de {fr(h1.effet, 2)} écart-type : comités, plans, comptes bancaires). Il a produit des équipements ({fr(h2.effet, 2)}) et amélioré la situation économique ({fr(h3.effet, 2)}) : plus de produits vendus au village, des ménages mieux équipés, plus de formations. En revanche, aucune des neuf questions sur le fonctionnement du village ne montre d'effet net. La seule exception apparente, la participation à la vie publique locale (p = {pv(h10.p)}), disparaît quand on tient compte des 12 questions testées ensemble (p corrigée = {pv(h10.p_corrige)}). La correction plus stricte de l'article (Westfall et Young) conclut de même.</p>
+<p>Le programme a été mis en place comme prévu (effet de {fr(h1.effet, 2)} écart-type : comités, plans, comptes bancaires). Il a produit des équipements ({fr(h2.effet, 2)}) et amélioré la situation économique ({fr(h3.effet, 2)}) : plus de produits vendus au village, des ménages mieux équipés, plus de formations. Cet indice économique est celui des chercheurs : il compte aussi le compte bancaire du village et les formations, apportés par le programme lui-même. Sans le compte, l'effet est de {fr(h3_sans_compte, 2)} ; sans les deux, de {fr(h3_net, 2)}, toujours significatif. En revanche, aucune des neuf questions sur le fonctionnement du village ne montre d'effet net. La seule exception apparente, la participation à la vie publique locale (p = {pv(h10.p)}), disparaît quand on tient compte des 12 questions testées ensemble (p corrigée = {pv(h10.p_corrige)}). La correction plus stricte de l'article (Westfall et Young) conclut de même.</p>
 <p>Ces « zéros » sont précis, pas flous : l'intervalle de confiance de la famille B va de {fr(fb.effet - 1.96 * fb.es, 2)} à {fr(fb.effet + 1.96 * fb.es, 2)} écart-type. Un effet même modeste aurait été vu.</p>
 <h3>4.2 Ce que l'avant-après aurait fait dire</h3>
 {fig('02_trois_methodes.png', 'Figure 3. Effet estimé selon la méthode, pour six indicateurs mesurés en 2005 et en 2009.')}
 <p>Entre 2005 et 2009, beaucoup de choses ont changé partout. La confiance envers les élus locaux a chuté de {pts(-tl.avant_apres)} points dans les villages du programme, mais de {pts(-tl.evolution_temoins)} points chez les témoins : le programme n'y est pour rien. À l'inverse, la part de villages avec un comité de développement a baissé chez les témoins ({pts(vdc.moyenne_tem_2005)} % à {pts(vdc.moyenne_tem_2009)} %) pendant qu'elle montait dans les villages du programme ({pts(vdc.moyenne_prog_2005)} % à {pts(vdc.moyenne_prog_2009)} %) : l'effet réel ({pts(vdc.double_difference)} points) est plus grand que ce que montre l'avant-après ({pts(vdc.avant_apres)} points).</p>
 {fig('03_evolutions_2005_2009.png', 'Figure 4. Deux indicateurs en 2005 et 2009, villages du programme et villages témoins.')}
-<p>Sur les {int(rs.nb_indicateurs)} indicateurs exprimés en part et mesurés les deux années, l'avant-après trouve {int(rs.avant_apres_signif)} effets significatifs, la double différence {int(rs.double_diff_signif)}. L'écart moyen entre l'avant-après et la double différence est de {pts(rs.ecart_moyen_avant_apres)} points ; entre la comparaison après et la double différence, de {pts(rs.ecart_moyen_2009)} points. Avec un tirage au sort, les deux dernières méthodes disent la même chose ; sans groupe de comparaison, le suivi seul ne permet pas de conclure sur l'impact.</p>
+<p>Sur les {int(rs.nb_indicateurs)} indicateurs exprimés en part et mesurés les deux années, l'avant-après trouve {int(rs.avant_apres_signif)} effets significatifs, la double différence {int(rs.double_diff_signif)}. L'écart moyen entre l'avant-après et la double différence est de {pts(rs.ecart_moyen_avant_apres)} points ; entre la comparaison après et la double différence, de {pts(rs.ecart_moyen_2009)} points. La comparaison après en trouve {int(rs.comparaison_2009_signif)} : ils ont tous le même signe en double différence, qui en confirme {int(rs.double_diff_signif)} car elle est moins précise. Sans groupe de comparaison, le suivi seul ne permet pas de conclure sur l'impact.</p>
 <h3>4.3 Le piège des tests multiples</h3>
 {fig('04_tests_multiples.png', 'Figure 5. Nombre d\'indicateurs significatifs, attendus par hasard, et restant après correction, par famille.')}
 <p>Tester un indicateur au seuil de 5 %, c'est accepter une chance sur vingt de voir un effet qui n'existe pas. Sur {int(tmB.nb_tests)} indicateurs d'institutions, on attend donc environ {fr(tmB.attendus_par_hasard, 0)} « effets » par pur hasard. On en trouve {int(tmB.signif_5pc)}, nettement plus : il y a un peu de signal. Mais {sigB_partages} de ces {int(tmB.signif_5pc)} sont des indicateurs de mise en place, comptés aussi dans la famille A, et {sigB_negatifs} vont dans le mauvais sens. Avec la correction de Benjamini et Hochberg, qui limite la part de fausses découvertes, il en reste {int(tmB.signif_apres_correction)} : le comité de développement, le plan de village et le champ collectif, tous liés directement aux projets financés. Aucun indicateur de comportement (inclusion, confiance, action collective sans aide) ne résiste. Pour les équipements et l'économie, {int(tmA.signif_apres_correction)} indicateurs sur {int(tmA.nb_tests)} résistent : l'effet est net.</p>
 <p>Un rapport qui citerait seulement les {int(tmB.signif_5pc)} résultats « significatifs » de la famille B raconterait une histoire fausse. C'est pourquoi la liste des indicateurs principaux s'écrit avant de voir les données.</p>
-<h3>4.4 Environ {mil(cc)} dollars par équipement en plus, animation et gestion comprises</h3>
+<h3>4.4 Environ {mil(cc)} dollars par équipement en plus, tout le budget compris</h3>
 {fig('06_equipements.png', 'Figure 6. Équipements collectifs en état de marche, sur 12 types, en 2009.')}
 <p>Un village du programme compte en moyenne {fr(eq_effet)} équipement de plus en état de marche (erreur type {fr(co.equip_es, 2)}). Avec {ent(co.subvention_par_village)} dollars de subvention par village, cela fait environ {mil(co.cout_par_equipement)} dollars de subvention par équipement en plus.</p>
-<p>La subvention n'est pas tout le coût. Le budget publié du programme consacre {ent(896000)} dollars aux subventions, {ent(589732)} à l'animation et au renforcement des capacités et {ent(255320)} à la gestion : {fr(co.frais_pct, 0)} cents d'animation et de gestion pour un dollar de subvention (le suivi-évaluation, 9 % du budget, n'est pas compté). Un village coûte donc environ {mil(co.cout_complet_par_village)} dollars tout compris, soit environ {mil(cc)} dollars par équipement en plus, avec une fourchette à 95 % de {mil(cc_bas)} à {mil(cc_haut)} dollars.</p>
-<p>C'est un majorant : tout le coût est mis sur les équipements, alors qu'une partie de l'argent a financé des formations et du petit commerce, qui ont aussi eu un effet. Le classeur Excel permet de changer le taux d'animation et de gestion et de recalculer le coût et le budget d'une extension.</p>
+<p>La subvention n'est pas tout le coût. Le budget publié du programme consacre {ent(896000)} dollars aux subventions, {ent(589732)} à l'animation et au renforcement des capacités, {ent(255320)} à la gestion et {ent(177300)} au suivi-évaluation : {fr(frais_dollar, 2)} dollar d'animation, de gestion et de suivi pour un dollar de subvention. Un village coûte donc environ {mil(co.cout_complet_par_village)} dollars tout compris, soit environ {mil(cc)} dollars par équipement en plus, avec une fourchette à 95 % de {mil(cc_bas)} à {mil(cc_haut)} dollars.</p>
+<p>Ce coût seul ne dit pas si le programme est cher : il faudrait le prix d'une construction directe des mêmes équipements. C'est aussi un majorant : tout le coût est mis sur les équipements, alors qu'une partie de l'argent a financé des formations et du petit commerce, qui ont aussi eu un effet. Le classeur Excel permet de changer le taux de frais et de recalculer le coût et le budget d'une extension.</p>
 <h3>4.5 Les résultats tiennent-ils ?</h3>
 <ul>
 <li><b>Avec les données de 2005.</b> Quand on utilise la double différence pour les indicateurs mesurés deux fois, les effets bougent à peine : {fr(pan.loc['H2'].effet, 2)} au lieu de {fr(h2.effet, 2)} pour les équipements, {fr(pan.loc['H3'].effet, 2)} au lieu de {fr(h3.effet, 2)} pour l'économie.</li>
@@ -328,15 +331,17 @@ Données réelles et publiques. Étude de cas : le lecteur est fictif, aucun tex
 </ul>"""
 
     sec5 = f"""<h2>5. Ce qu'il faut en tirer pour une extension</h2>
-<p><b>Ce qu'il faut retenir pour décider.</b> Donner de l'argent à des villages, avec un accompagnement, produit des équipements utiles et un peu plus d'activité économique, pour un coût connu. Cela ne suffit pas à changer la façon dont un village prend ses décisions, du moins pendant la durée du programme. La partie « gouvernance » du programme reposait sur une hypothèse (construire ensemble apprend à décider ensemble) que les données ne confirment pas.</p>
+<p><b>Ce qu'il faut retenir pour décider.</b> Donner de l'argent à des villages, avec un accompagnement, produit des équipements utiles et un peu plus d'activité économique, pour un coût connu. Cela ne suffit pas à changer la façon dont un village prend ses décisions, ni pendant le programme, ni dans les mois qui ont suivi. La partie « gouvernance » du programme reposait sur une hypothèse (construire ensemble apprend à décider ensemble) que les données ne confirment pas.</p>
 <p><b>Ce que l'on peut transposer.</b> Le résultat vaut pour des villages semblables : ruraux, pauvres, sortant d'une crise, avec des chefs traditionnels puissants. Ailleurs, il faut vérifier sur un premier groupe avant de généraliser. Le message sur la méthode, lui, vaut partout : sans groupe de comparaison, on ne peut pas attribuer un changement à un programme.</p>
 <ol>{''.join(f'<li><b>{t}</b> {x}</li>' for t, x in RECO)}</ol>
 <h2>6. Ce que l'étude ne permet pas de dire</h2>
 <ul>
 <li><b>Un seul pays, une seule période.</b> Deux districts de Sierra Leone, de 2005 à 2009, après une guerre.</li>
-<li><b>Effets mesurés à la fin du programme.</b> Les fonds sont arrivés à partir de fin 2007 : l'enquête de 2009 mesure des effets à un ou deux ans. Rien sur le long terme.</li>
-<li><b>Coût approché.</b> La part d'animation et de gestion est celle de tout le budget, appliquée à chaque village ; le suivi-évaluation n'est pas compté.</li>
-<li><b>Cadre de résultats reconstruit.</b> Les niveaux et indicateurs sont tirés des questions d'évaluation ; les fréquences, responsables et cibles sont des propositions, pas ceux du programme.</li>
+<li><b>Effets mesurés à la fin du programme.</b> Les fonds sont arrivés à partir de fin 2007 : l'enquête de 2009 mesure des effets à un ou deux ans.</li>
+<li><b>Et sept ans plus tard ?</b> Les chercheurs sont revenus en 2016 dans les 236 villages (Casey, Glennerster, Miguel et Voors, 2023, <i>Review of Economics and Statistics</i>, 105(2), doi:10.1162/rest_a_01082). L'avance en équipements s'est maintenue (0,23 écart-type contre 0,20). Un tiers du gain économique a disparu (0,24 contre 0,38). L'effet sur les institutions est positif mais très faible (0,07). Trois précautions : 60 des 118 villages ont reçu 1 300 dollars de plus à partir de 2010 ; les ménages n'ont pas été interrogés en 2016 ; ces chiffres viennent de la version de travail de 2019 et ne sont pas recalculés ici.</li>
+<li><b>Coût approché.</b> La part d'animation, de gestion et de suivi est celle de tout le budget, appliquée à chaque village.</li>
+<li><b>Effet d'être tiré au sort.</b> L'effet mesuré est celui d'avoir été désigné pour le programme. 96 % des ménages ont été retrouvés, mais 76 % des mêmes personnes.</li>
+<li><b>Cadre de résultats reconstruit.</b> Les douze indicateurs sont choisis après coup pour illustrer. Sur la liste complète, 7 sur 18 progressent pour les équipements et 7 sur 15 pour l'économie ; les fréquences, responsables et cibles sont des propositions, pas ceux du programme.</li>
 <li><b>Correction des tests multiples.</b> Celle de Benjamini et Hochberg est utilisée ici ; l'article utilise une autre correction (Westfall et Young), plus stricte, qui donne les mêmes conclusions.</li>
 <li><b>Étude de cas.</b> Le lecteur est fictif. Rien ici n'est une position officielle.</li>
 </ul>"""
@@ -379,7 +384,7 @@ def tableau_de_bord():
         ("118", "villages du programme, comparés à 118 villages témoins tirés au sort", "#1F4E79"),
         (f"{ent(co.subvention_par_village)} $", f"par village, soit environ {ent(co.subvention_par_menage)} $ par ménage", "#1F4E79"),
         (f"+{fr(eq_effet)}", f"équipement en état de marche par village ({fr(eq_temoin)} chez les témoins)", "#2E7D4F"),
-        (f"+{fr(h3.effet, 2)}", "écart-type sur la situation économique des ménages", "#2E7D4F"),
+        (f"+{fr(h3.effet, 2)}", f"écart-type sur l'indice économique ({fr(h3_net, 2)} sans le compte bancaire et les formations du programme)", "#2E7D4F"),
         (f"{fr(fb.effet, 2)}", "écart-type sur le fonctionnement des villages : pas d'effet net", "#4A5568"),
     ]
     tu = "".join(f'<div class="t"><div class="v" style="color:{c}">{v}</div><div class="l">{l}</div></div>' for v, l, c in tuiles)
@@ -439,33 +444,33 @@ def deck():
          "note": nb(f"Pour : {TO}. Données réelles et publiques. {DATE}.")},
         {"type": "stats", "title": nb("Du concret, oui ; un changement de fonctionnement des villages, non"),
          "stats": nb([{"value": f"+{fr(eq_effet)}", "label": f"équipement en état de marche par village ({fr(eq_temoin)} chez les témoins)", "tone": "bon"},
-                      {"value": f"+{fr(h3.effet, 2)}", "label": "écart-type sur la situation économique des ménages", "tone": "bon"},
+                      {"value": f"+{fr(h3.effet, 2)}", "label": f"écart-type sur l'indice économique ({fr(h3_net, 2)} sans le compte bancaire et les formations du programme)", "tone": "bon"},
                       {"value": fr(fb.effet, 2), "label": f"écart-type sur {int(fb.nb_indicateurs)} indicateurs de fonctionnement : pas d'effet net", "tone": "neutre"},
-                      {"value": f"{mil(cc)} $", "label": f"par équipement en plus, animation et gestion comprises ({mil(co.cout_par_equipement)} $ de subvention seule)", "tone": "bleu"}]),
-         "takeaway": nb("Le programme produit ce qu'il construit. Il ne change pas, pendant sa durée, la façon dont un village décide."),
+                      {"value": f"{mil(cc)} $", "label": f"par équipement en plus, tout le budget compris ({mil(co.cout_par_equipement)} $ de subvention seule)", "tone": "bleu"}]),
+         "takeaway": nb("Le programme laisse des équipements qui durent. Il change très peu la façon dont un village décide."),
          "source": nb(SRC)},
         {"type": "process", "title": nb("Le cadre de résultats : deux branches qui partent de la mise en place"), "hSize": 13, "tSize": 11,
          "steps": nb([{"h": "1. Mise en place", "t": "Comité, plan de village, compte bancaire. Indicateur : part des villages avec un comité."},
                       {"h": "2. Produits", "t": "Équipements collectifs. Indicateur : nombre en état de marche, sur 12, constaté par l'enquêteur."},
                       {"h": "3. Effets économiques", "t": "Plus d'activité. Indicateur : produits courants vendus au village, sur 10."},
                       {"h": "4. Gouvernance locale", "t": "Agir ensemble, inclure, faire confiance. Indicateur : femmes qui parlent en réunion, comptées."}])},
-        {"type": "table", "title": nb("Les niveaux 1 à 3 sont atteints, le niveau 4 ne l'est pas"),
+        {"type": "table", "title": nb("Mise en place et équipements progressent, l'économie en partie, la gouvernance non"),
          "header": nb(["Niveau", "Indicateur", "Témoins 2009", "Effet", "Lecture"]), "rows": nb(rows), "colW": [1.5, 3.6, 1.15, 1.05, 1.7],
-         "levelCols": [4], "fontSize": 9, "source": nb(SRC + " Effet en points de pourcentage pour une part.")},
+         "levelCols": [4], "fontSize": 9, "source": nb("Douze indicateurs choisis après coup pour illustrer ; liste complète : 7 sur 18 progressent pour les équipements, 7 sur 15 pour l'économie. " + SRC)},
         img("05_equilibre_2005.png", "Le tirage au sort a donné deux groupes comparables en 2005", "Pourquoi on peut conclure",
             [f"{len(eq)} caractéristiques comparées", f"Aucun écart significatif (plus petite p-valeur : {fr(eq.p.min(), 2)})", "Une différence en 2009 vient du programme ou du hasard, que la p-valeur mesure"], "Équilibre de départ"),
-        img("01_effets_par_question.png", "Équipements et économie progressent ; aucun effet mesurable sur le fonctionnement des villages", "12 questions fixées avant l'analyse",
+        img("01_effets_par_question.png", "Équipements et économie progressent ; aucun effet mesurable sur le fonctionnement des villages", "11 questions fixées avant, 1 ajoutée ensuite",
             [f"Mise en place : {fr(h1.effet, 2)}", f"Équipements : {fr(h2.effet, 2)}", f"Économie : {fr(h3.effet, 2)}", f"Participation à la vie publique : {fr(h10.effet, 2)}, disparaît après correction"], "Effets par question"),
-        img("02_trois_methodes.png", f"L'avant-après se trompe : {int(rs.avant_apres_signif)} « effets » contre {int(rs.double_diff_signif)} avec un groupe témoin", "La méthode compte",
-            [f"Confiance envers les élus : {MOINS}{pts(-tl.avant_apres)} points partout, pas à cause du programme", f"Comité de développement : effet réel de {pts(vdc.double_difference)} points", "Le suivi seul ne mesure pas l'impact"], "Trois méthodes"),
+        img("02_trois_methodes.png", f"L'avant-après se trompe : {int(rs.avant_apres_signif)} « effets » sans témoins, {int(rs.comparaison_2009_signif)} avec", "La méthode compte",
+            [f"Confiance envers les élus : {MOINS}{pts(-tl.avant_apres)} points partout, pas à cause du programme", f"Comité de développement : effet réel de {pts(vdc.double_difference)} points", f"Double différence, moins précise : {int(rs.double_diff_signif)} effets", "Le suivi seul ne mesure pas l'impact"], "Trois méthodes"),
         img("04_tests_multiples.png", f"Sur {int(tmB.nb_tests)} indicateurs d'institutions, {int(tmB.signif_apres_correction)} seulement résistent à la correction", "Tests multiples",
             [f"{int(tmB.signif_5pc)} significatifs à 5 %, contre environ {fr(tmB.attendus_par_hasard, 0)} par hasard", f"Dont {sigB_partages} de mise en place et {sigB_negatifs} dans le mauvais sens", "Les 3 restants : liés directement aux projets financés", "Aucun comportement ne résiste"], "Tests multiples"),
-        img("06_equipements.png", f"Environ {mil(cc)} dollars par équipement en plus, animation et gestion comprises", "Coût",
-            [f"{ent(co.subvention_par_village)} $ de subvention par village", f"Plus {fr(co.frais_pct, 0)} cents d'animation et de gestion par dollar (budget publié)", f"Fourchette à 95 % : {mil(cc_bas)} à {mil(cc_haut)} $", "Majorant : l'argent a aussi financé des formations"], "Équipements"),
+        img("06_equipements.png", f"Environ {mil(cc)} dollars par équipement en plus, tout le budget compris", "Coût",
+            [f"{ent(co.subvention_par_village)} $ de subvention par village", f"Plus {ent(suivi_village)} $ d'animation, de gestion et de suivi (budget publié)", f"Fourchette à 95 % : {mil(cc_bas)} à {mil(cc_haut)} $", "Majorant : l'argent a aussi financé des formations"], "Équipements"),
         {"type": "bullets", "title": nb("Quatre recommandations"), "bullets": nb([{"text": t, "bold": True} for t, x in RECO]),
          "source": "Le détail de chaque recommandation est dans la note et le rapport."},
         {"type": "bullets", "title": nb("Limites : ce que cette étude ne dit pas"),
-         "bullets": nb(["Deux districts d'un pays sortant de guerre, de 2005 à 2009", "Effets mesurés à la fin du programme, un à deux ans après les fonds", "Coût approché : part d'animation et de gestion de tout le budget",
+         "bullets": nb(["Deux districts d'un pays sortant de guerre, de 2005 à 2009", "Effets de 2009. En 2016, selon les mêmes chercheurs : équipements toujours là, un tiers du gain économique perdu, gouvernance presque inchangée", "Coût approché, sans comparaison avec une construction directe",
                         "Cadre de résultats reconstruit à partir des questions d'évaluation", "Étude de cas : lecteur fictif, aucune position officielle"]),
          "source": "Voir le rapport complet pour les tests et les tableaux."},
     ]

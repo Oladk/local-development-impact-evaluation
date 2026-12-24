@@ -41,6 +41,7 @@ resume <- data.frame(
   nb_indicateurs = nrow(parts),
   ecart_moyen_avant_apres = mean(abs(parts$avant_apres - parts$double_difference)),
   ecart_moyen_2009 = mean(abs(parts$comparaison_2009 - parts$double_difference)),
+  comparaison_2009_signif = sum(parts$comparaison_2009_p < 0.05),
   avant_apres_signif = sum(abs(parts$avant_apres / parts$avant_apres_es) > 1.96),
   double_diff_signif = sum(parts$double_difference_p < 0.05),
   meme_signe_2009_dd = mean(sign(parts$comparaison_2009) == sign(parts$double_difference)))
@@ -82,7 +83,7 @@ ic <- r_eq$effet + c(-1.96, 1.96) * r_eq$es
 # Budget publié (article, section II ; rapport 3ie) : subventions 896 000 $ (47 %), animation et renforcement des capacités
 # 589 732 $ (30 %), gestion et imprévus 255 320 $ (14 %), suivi-évaluation 177 300 $ (9 %, non compté ici).
 # Frais d'encadrement rapportés aux subventions : (589 732 + 255 320) / 896 000, appliqués à chaque village.
-FRAIS <- (589732 + 255320) / 896000
+FRAIS <- (589732 + 255320 + 177300) / 896000  # animation, gestion et suivi-évaluation, par dollar de subvention
 cout <- data.frame(
   subvention_par_village = SUBVENTION_USD,
   menages_moyens = mean(d$tothhs[d$post == 0]),

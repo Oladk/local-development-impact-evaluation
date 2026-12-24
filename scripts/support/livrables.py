@@ -75,7 +75,7 @@ table.head td.k {{ color: #4A5568; width: 52px; }}
 h2 {{ font-family: Cambria, Georgia, serif; font-size: 11.5pt; color: {NAVY}; margin: 14px 0 5px 0; text-transform: uppercase; letter-spacing: .5px; }}
 .bl {{ background: #F2F4F7; border-left: 4px solid {BLUE}; padding: 8px 11px; font-size: 11pt; }}
 .row {{ display: flex; gap: 14px; }}
-.row .txt {{ flex: 1.15; }}
+.row .txt {{ flex: 1.6; }}
 .row .fig {{ flex: 1; font-size: 8pt; color: #4A5568; }}
 .fig img {{ width: 100%; }}
 ol {{ margin: 2px 0 0 0; padding-left: 18px; }}

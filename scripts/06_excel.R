@@ -26,7 +26,7 @@ lisez <- data.frame(Rubrique = c("Objet", "Programme évalué", "Données", "Lic
               "Feuille « Données brutes » : colonnes utilisées, valeurs et noms d'origine, jamais modifiées. Une ligne par village et par année (472 lignes).",
               "Feuille « Données nettoyées » : mêmes valeurs, avec l'année, le groupe et des noms de colonnes clairs. Les indicateurs mesurés en 2009 seulement sont vides en 2005.",
               "Comparaison avec le groupe témoin (moindres carrés, effets fixes de circonscription, erreurs robustes). Double différence quand l'indicateur existe en 2005. Indice d'effet moyen par question (méthode des auteurs).",
-              "Feuille « Calcul du coût » : cellules jaunes à modifier (frais d'animation et de gestion, nombre de villages). Valeur par défaut : budget publié du programme, 94 cents d'animation et de gestion par dollar de subvention.",
+              "Feuille « Calcul du coût » : cellules jaunes à modifier (frais d'animation, de gestion et de suivi, nombre de villages). Valeur par défaut : budget publié du programme, 1,14 dollar d'animation, de gestion et de suivi par dollar de subvention.",
               "Résultats valables pour des villages semblables (deux districts, après-guerre, 2005-2009). Effets mesurés à la fin du programme, un à deux ans après l'arrivée des fonds. Revenu déclaré peu précis."))
 ajoute("Lisez-moi", lisez, c(22, 130), wrap = TRUE)
 ajoute("Données brutes", read.csv(file.path(CLEAN, "extrait_brut.csv")))
@@ -87,7 +87,7 @@ writeFormula(wb, s, "B6*B11", startRow = 13, startCol = 2)
 addStyle(wb, s, calc, rows = 4:13, cols = 2, gridExpand = TRUE)
 addStyle(wb, s, saisie, rows = c(5, 11), cols = 2, gridExpand = TRUE)
 addStyle(wb, s, texte, rows = 4:13, cols = c(1, 3), gridExpand = TRUE)
-writeData(wb, s, paste0("Intervalle à 95 % du coût par équipement, animation et gestion comprises : de ", round(cout$cout_complet_bas, -2), " à ",
+writeData(wb, s, paste0("Intervalle à 95 % du coût par équipement, animation, gestion et suivi compris : de ", round(cout$cout_complet_bas, -2), " à ",
                         round(cout$cout_complet_haut, -2), " dollars. Tout le coût est compté sur les équipements, alors qu'une partie a financé des formations et des activités économiques : c'est un majorant."),
           startRow = 15)
 setColWidths(wb, s, cols = 1:3, widths = c(58, 16, 60))
