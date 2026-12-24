@@ -9,7 +9,7 @@
    "type": "title",
    "title": "Un programme de développement local\na-t-il marché ?",
    "subtitle": "Du cadre de résultats à l'évaluation d'impact : 236 villages, 2005-2009, groupe témoin tiré au sort",
-   "note": "Pour : Direction d'une agence de développement qui envisage d'étendre un programme (mission fictive). Données réelles et publiques. 20 décembre 2026."
+   "note": "Pour : Direction d'une agence de développement qui envisage d'étendre un programme (mission fictive). Données réelles et publiques. 24 décembre 2026."
   },
   {
    "type": "stats",
@@ -32,7 +32,7 @@
     },
     {
      "value": "9 800 $",
-     "label": "par équipement en plus, tout le budget compris (4 600 $ de subvention seule)",
+     "label": "par équipement en plus, frais compris (4 600 $ de subvention seule)",
      "tone": "bleu"
     }
    ],
@@ -132,7 +132,7 @@
     ],
     [
      "Effets",
-     "Revenu monétaire déclaré sur un an",
+     "Revenu monétaire déclaré sur un an (milliers de leones)",
      "746,94",
      "−28,34",
      "Pas d'effet mesurable"
@@ -227,7 +227,7 @@
    "heading": "Tests multiples",
    "bullets": [
     "22 significatifs à 5 %, contre environ 8 par hasard",
-    "Dont 5 de mise en place et 5 dans le mauvais sens",
+    "Dont 5 comptés aussi dans l'autre famille et 5 dans le mauvais sens",
     "Les 3 restants : liés directement aux projets financés",
     "Aucun comportement ne résiste"
    ],
@@ -237,7 +237,7 @@
   },
   {
    "type": "image",
-   "title": "Environ 9 800 dollars par équipement en plus, tout le budget compris",
+   "title": "Environ 9 800 dollars par équipement en plus, frais compris",
    "image": "D:\\Projets\\10_Portfolio\\etudes_de_cas\\local-development-impact-evaluation\\figures\\sans_titre\\06_equipements.png",
    "ratio": 0.425,
    "heading": "Coût",
@@ -245,41 +245,50 @@
     "4 667 $ de subvention par village",
     "Plus 5 325 $ d'animation, de gestion et de suivi (budget publié)",
     "Fourchette à 95 % : 7 000 à 16 400 $",
-    "Majorant : l'argent a aussi financé des formations"
+    "Au plus 16 000 $ si tout le budget est compté sur les 118 villages"
    ],
    "alt": "Équipements",
    "boxSize": 12,
    "source": "Source : enquêtes de 2005 et 2009 dans 236 villages (Casey, Glennerster et Miguel, 3ie Dataverse) ; calculs de l'auteur."
   },
   {
-   "type": "bullets",
+   "type": "table",
    "title": "Quatre recommandations",
-   "bullets": [
-    {
-     "text": "Étendre le programme si le but est d'équiper les villages, après avoir comparé son coût.",
-     "bold": true
-    },
-    {
-     "text": "Ne pas promettre un changement de gouvernance locale avec ce seul programme.",
-     "bold": true
-    },
-    {
-     "text": "Écrire le cadre de résultats et le plan d'analyse avant de commencer.",
-     "bold": true
-    },
-    {
-     "text": "Évaluer l'extension avec un groupe de comparaison.",
-     "bold": true
-    }
+   "header": [
+    "Recommandation",
+    "Ce que cela veut dire"
    ],
-   "source": "Le détail de chaque recommandation est dans la note et le rapport."
+   "rows": [
+    [
+     "Étendre le programme si le but est d'équiper les villages, après avoir comparé son coût.",
+     "Viser un équipement de plus par village, pour environ 10 000 dollars. L'étude ne dit pas si une construction directe coûterait moins cher : demander ce prix avant de signer."
+    ],
+    [
+     "Ne pas promettre un changement de gouvernance locale avec ce seul programme.",
+     "Sept ans plus tard, l'effet était très faible (0,07 écart-type). Si l'inclusion des femmes ou l'action collective est un objectif, tester une autre approche, avec sa propre mesure."
+    ],
+    [
+     "Écrire le cadre de résultats et le plan d'analyse avant de commencer.",
+     "Dix à quinze indicateurs, leur valeur de départ, leur cible et la liste des indicateurs principaux : c'est ce qui évite de « chercher jusqu'à trouver »."
+    ],
+    [
+     "Évaluer l'extension avec un groupe de comparaison.",
+     "Tirer au sort l'ordre d'entrée des villages (tous finissent par recevoir le programme). Garder des témoins assez longtemps pour mesurer l'effet durable."
+    ]
+   ],
+   "colW": [
+    3.4,
+    5.6
+   ],
+   "fontSize": 11,
+   "source": "Recommandations proposées pour une agence fictive."
   },
   {
    "type": "bullets",
    "title": "Limites : ce que cette étude ne dit pas",
    "bullets": [
     "Deux districts d'un pays sortant de guerre, de 2005 à 2009",
-    "Effets de 2009. En 2016, selon les mêmes chercheurs : équipements toujours là, un tiers du gain économique perdu, gouvernance presque inchangée",
+    "Effets de 2009. En 2016, selon les mêmes chercheurs : équipements toujours là, un tiers du gain économique perdu, effet très faible sur la gouvernance (0,07)",
     "Coût approché, sans comparaison avec une construction directe",
     "Cadre de résultats reconstruit à partir des questions d'évaluation",
     "Étude de cas : lecteur fictif, aucune position officielle"

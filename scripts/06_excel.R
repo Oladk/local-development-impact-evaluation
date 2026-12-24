@@ -74,7 +74,7 @@ lignes <- data.frame(Élément = c("Subvention par village (dollars)", "Frais d'
                                  "Coût total par village (dollars)", "Coût par équipement en plus (dollars)", "Coût par ménage (dollars)",
                                  "Nombre de villages de l'extension", "Budget de l'extension (dollars)", "Équipements en plus attendus"),
                      Valeur = c(cout$subvention_par_village, cout$frais_pct, cout$equip_effet, cout$menages_moyens, NA, NA, NA, 100, NA, NA),
-                     Source = c("Rapport d'évaluation, section 2 (14 millions de leones)", "Budget publié : animation 589 732 $ et gestion 255 320 $ pour 896 000 $ de subventions (suivi-évaluation non compté). Modifiable",
+                     Source = c("Rapport d'évaluation, section 2 (14 millions de leones)", "Budget publié : animation 589 732 $, gestion 255 320 $ et suivi-évaluation 177 300 $ pour 896 000 $ de subventions. Modifiable",
                                 "Ce classeur, feuille « Indicateurs un par un » et calcul 3e", "Données 2005",
                                 "= subvention × (1 + frais)", "= coût total ÷ effet", "= coût total ÷ ménages",
                                 "Hypothèse à renseigner", "= coût total × villages", "= effet × villages (si les villages sont semblables)"))
@@ -88,7 +88,7 @@ addStyle(wb, s, calc, rows = 4:13, cols = 2, gridExpand = TRUE)
 addStyle(wb, s, saisie, rows = c(5, 11), cols = 2, gridExpand = TRUE)
 addStyle(wb, s, texte, rows = 4:13, cols = c(1, 3), gridExpand = TRUE)
 writeData(wb, s, paste0("Intervalle à 95 % du coût par équipement, animation, gestion et suivi compris : de ", round(cout$cout_complet_bas, -2), " à ",
-                        round(cout$cout_complet_haut, -2), " dollars. Tout le coût est compté sur les équipements, alors qu'une partie a financé des formations et des activités économiques : c'est un majorant."),
+                        round(cout$cout_complet_haut, -2), " dollars. Les frais sont répartis au prorata des subventions. Tout le budget compté sur les 118 villages donnerait environ 16 000 dollars."),
           startRow = 15)
 setColWidths(wb, s, cols = 1:3, widths = c(58, 16, 60))
 dir.create("livrables", showWarnings = FALSE)

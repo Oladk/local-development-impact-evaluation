@@ -81,8 +81,8 @@ fin$nb_equip <- rowSums(fin[, eq_vars], na.rm = TRUE)
 r_eq <- mco(nb_equip ~ t + tothhs + road + factor(r_ward), fin)
 ic <- r_eq$effet + c(-1.96, 1.96) * r_eq$es
 # Budget publié (article, section II ; rapport 3ie) : subventions 896 000 $ (47 %), animation et renforcement des capacités
-# 589 732 $ (30 %), gestion et imprévus 255 320 $ (14 %), suivi-évaluation 177 300 $ (9 %, non compté ici).
-# Frais d'encadrement rapportés aux subventions : (589 732 + 255 320) / 896 000, appliqués à chaque village.
+# 589 732 $ (30 %), gestion et imprévus 255 320 $ (14 %), suivi-évaluation 177 300 $ (9 %).
+# Les subventions de 896 000 $ couvrent villages et circonscriptions : les frais sont répartis au prorata, soit 1,14 $ par dollar.
 FRAIS <- (589732 + 255320 + 177300) / 896000  # animation, gestion et suivi-évaluation, par dollar de subvention
 cout <- data.frame(
   subvention_par_village = SUBVENTION_USD,

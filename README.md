@@ -7,16 +7,16 @@
 **Ce que montrent les chiffres.**
 - Le concret a marché. Un village du programme compte 3,5 équipements collectifs en état de marche sur 12, contre 2,5 chez les villages témoins. L'indice économique des chercheurs progresse de 0,38 écart-type ; de 0,14 sans le compte bancaire et les formations apportés par le programme.
 - Aucun effet mesurable sur le fonctionnement des villages. Action collective, inclusion des femmes et des jeunes, confiance : effet moyen de 0,03 écart-type sur 154 indicateurs. 22 indicateurs semblent bouger contre environ 8 attendus par hasard ; après correction il en reste 3, tous liés directement aux projets financés.
-- Sept ans plus tard. Les mêmes chercheurs sont revenus en 2016 : l'avance en équipements a tenu, un tiers du gain économique a disparu, l'effet sur la gouvernance restait très faible ([article de 2023](https://doi.org/10.1162/rest_a_01082), chiffres non recalculés ici).
+- Sept ans plus tard. Les mêmes chercheurs sont revenus en 2016 : l'avance en équipements a tenu, un tiers du gain économique a disparu, l'effet sur la gouvernance est net mais très faible (0,07 écart-type, p = 0,009). Entre-temps, une seconde phase a coûté près de 3 millions de dollars ([Economic Journal, 2023, tableau 1](https://doi.org/10.1093/ej/uead001), chiffres cités, non recalculés).
 - Sans groupe témoin, on se serait trompé. La confiance envers les élus semble chuter de 22 points dans les villages du programme ; elle a baissé autant ailleurs. L'avant-après trouve 35 « effets » sur 57 indicateurs, la comparaison avec les témoins en 2009 12, la double différence, moins précise, 6.
-- Coût. 4 667 dollars de subvention par village, plus 5 325 d'animation, de gestion et de suivi selon le budget publié : environ 9 800 dollars par équipement en plus, tout le budget compris (4 600 de subvention seule).
+- Coût. 4 667 dollars de subvention par village, plus 5 325 d'animation, de gestion et de suivi selon le budget publié : environ 9 800 dollars par équipement en plus, frais répartis au prorata. La subvention seule donne 4 600 dollars ; tout le budget compté sur les 118 villages, 16 000.
 - Vérification. Les effets des 26 indices publiés dans l'article d'origine sont retrouvés au millième près, en R, et plusieurs chiffres sont recalculés une seconde fois en Python.
 
 ![Effet moyen du programme par question d'évaluation](figures/01_effets_par_question.png)
 
 **Recommandations :**
 1. Étendre le programme si le but est d'équiper les villages, après avoir comparé son coût. Viser un équipement de plus par village, pour environ 10 000 dollars. L'étude ne dit pas si une construction directe coûterait moins cher : demander ce prix avant de signer.
-2. Ne pas promettre un changement de gouvernance locale avec ce seul programme. Sept ans plus tard, l'effet restait très faible. Si l'inclusion des femmes ou l'action collective est un objectif, tester une autre approche, avec sa propre mesure.
+2. Ne pas promettre un changement de gouvernance locale avec ce seul programme. Sept ans plus tard, l'effet était très faible (0,07 écart-type). Si l'inclusion des femmes ou l'action collective est un objectif, tester une autre approche, avec sa propre mesure.
 3. Écrire le cadre de résultats et le plan d'analyse avant de commencer. Dix à quinze indicateurs, leur valeur de départ, leur cible et la liste des indicateurs principaux : c'est ce qui évite de « chercher jusqu'à trouver ».
 4. Évaluer l'extension avec un groupe de comparaison. Tirer au sort l'ordre d'entrée des villages (tous finissent par recevoir le programme). Garder des témoins assez longtemps pour mesurer l'effet durable.
 
@@ -50,7 +50,7 @@ Une agence de développement doit décider si elle étend un programme de dével
 | 2. Produits | Banque de semences | 17 % | +17 pts | Effet positif net |
 | 3. Effets | Produits courants vendus au village | 4,45 | +0,57 | Effet positif net |
 | 3. Effets | Score de biens des ménages | −0,16 | +0,30 | Effet positif net |
-| 3. Effets | Revenu monétaire déclaré sur un an | 746,94 | −28,34 | Pas d'effet mesurable |
+| 3. Effets | Revenu monétaire déclaré sur un an (milliers de leones) | 746,94 | −28,34 | Pas d'effet mesurable |
 | 4. Gouvernance locale | Le village utilise un bon d'achat qui demande sa propre contribution | 54 % | −2 pts | Pas d'effet mesurable |
 | 4. Gouvernance locale | Femmes qui prennent la parole en réunion | 1,88 | −0,20 | Pas d'effet mesurable |
 | 4. Gouvernance locale | Fait confiance aux élus locaux | 39 % | +1 pt | Pas d'effet mesurable |
@@ -94,7 +94,7 @@ Effet : différence entre villages du programme et villages témoins en 2009 ; e
 | Institutions et comportements (9 questions) | 0,03 écart-type (p = 0,16) | rapport 4.1, `tables/02b_indices_2009.csv` |
 | Avant-après, comparaison en 2009, double différence | 35, 12 et 6 effets sur 57 | rapport 4.2, `tables/03b_resume_methodes.csv` |
 | Tests multiples, institutions | 22 significatifs, 3 après correction | rapport 4.3, `tables/03d_tests_multiples.csv` |
-| Coût par équipement en plus, tout le budget compris | environ 9 800 $ (95 % : 7 000 à 16 400 $) | rapport 4.4, `tables/03e_cout.csv` |
+| Coût par équipement en plus, frais au prorata | environ 9 800 $ (95 % : 7 000 à 16 400 $) | rapport 4.4, `tables/03e_cout.csv` |
 
 ## 7. Six graphiques dont le titre dit le message
 
@@ -103,8 +103,8 @@ Six figures dans [`figures/`](figures) : effets par question, trois méthodes co
 ## 8. Ce que l'étude ne permet pas de dire
 
 - Deux districts d'un pays sortant d'une guerre, de 2005 à 2009 : le résultat vaut pour des villages semblables.
-- Effets mesurés à la fin du programme, un à deux ans après l'arrivée des fonds. La suite de 2016 est citée, pas recalculée ; 60 des 118 villages avaient reçu 1 300 dollars de plus à partir de 2010.
-- Coût approché : la part des frais est celle de tout le budget ; c'est un majorant pour les équipements. Sans le prix d'une construction directe, il ne dit pas si le programme est cher.
+- Effets mesurés à la fin du programme, un à deux ans après l'arrivée des fonds. La suite de 2016 est citée, pas recalculée ; une seconde phase (2010-2018, près de 3 millions de dollars) a donné 1 300 dollars de plus à 60 des 118 villages.
+- Coût approché : les frais sont répartis au prorata des subventions, qui couvrent aussi les circonscriptions. Sans le prix d'une construction directe, il ne dit pas si le programme est cher.
 - Cadre de résultats reconstruit ; fréquences, responsables et cibles proposés, pas ceux du programme.
 - L'article utilise une correction des tests multiples plus stricte (Westfall et Young) ; les conclusions sont les mêmes.
 

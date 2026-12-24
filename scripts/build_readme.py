@@ -18,9 +18,9 @@ txt = f"""# Un programme de développement local a-t-il marché ? Du cadre de r�
 **Ce que montrent les chiffres.**
 - Le concret a marché. Un village du programme compte {fr(b.eq_temoin + b.eq_effet)} équipements collectifs en état de marche sur 12, contre {fr(b.eq_temoin)} chez les villages témoins. L'indice économique des chercheurs progresse de {fr(b.h3.effet, 2)} écart-type ; de {fr(b.h3_net, 2)} sans le compte bancaire et les formations apportés par le programme.
 - Aucun effet mesurable sur le fonctionnement des villages. Action collective, inclusion des femmes et des jeunes, confiance : effet moyen de {fr(b.fb.effet, 2)} écart-type sur {int(b.fb.nb_indicateurs)} indicateurs. {int(b.tmB.signif_5pc)} indicateurs semblent bouger contre environ {fr(b.tmB.attendus_par_hasard, 0)} attendus par hasard ; après correction il en reste {int(b.tmB.signif_apres_correction)}, tous liés directement aux projets financés.
-- Sept ans plus tard. Les mêmes chercheurs sont revenus en 2016 : l'avance en équipements a tenu, un tiers du gain économique a disparu, l'effet sur la gouvernance restait très faible ([article de 2023](https://doi.org/10.1162/rest_a_01082), chiffres non recalculés ici).
+- Sept ans plus tard. Les mêmes chercheurs sont revenus en 2016 : l'avance en équipements a tenu, un tiers du gain économique a disparu, l'effet sur la gouvernance est net mais très faible (0,07 écart-type, p = 0,009). Entre-temps, une seconde phase a coûté près de 3 millions de dollars ([Economic Journal, 2023, tableau 1](https://doi.org/10.1093/ej/uead001), chiffres cités, non recalculés).
 - Sans groupe témoin, on se serait trompé. La confiance envers les élus semble chuter de {pts(-b.tl.avant_apres)} points dans les villages du programme ; elle a baissé autant ailleurs. L'avant-après trouve {int(b.rs.avant_apres_signif)} « effets » sur {int(b.rs.nb_indicateurs)} indicateurs, la comparaison avec les témoins en 2009 {int(b.rs.comparaison_2009_signif)}, la double différence, moins précise, {int(b.rs.double_diff_signif)}.
-- Coût. {ent(b.co.subvention_par_village)} dollars de subvention par village, plus {ent(b.suivi_village)} d'animation, de gestion et de suivi selon le budget publié : environ {mil(b.cc)} dollars par équipement en plus, tout le budget compris ({mil(b.co.cout_par_equipement)} de subvention seule).
+- Coût. {ent(b.co.subvention_par_village)} dollars de subvention par village, plus {ent(b.suivi_village)} d'animation, de gestion et de suivi selon le budget publié : environ {mil(b.cc)} dollars par équipement en plus, frais répartis au prorata. La subvention seule donne {mil(b.co.cout_par_equipement)} dollars ; tout le budget compté sur les 118 villages, {mil(b.cc_max)}.
 - Vérification. Les effets des 26 indices publiés dans l'article d'origine sont retrouvés au millième près, en R, et plusieurs chiffres sont recalculés une seconde fois en Python.
 
 ![Effet moyen du programme par question d'évaluation](figures/01_effets_par_question.png)
@@ -91,7 +91,7 @@ Effet : différence entre villages du programme et villages témoins en 2009 ; e
 | Institutions et comportements (9 questions) | {fr(b.fb.effet, 2)} écart-type (p = {fr(b.fb.p, 2)}) | rapport 4.1, `tables/02b_indices_2009.csv` |
 | Avant-après, comparaison en 2009, double différence | {int(b.rs.avant_apres_signif)}, {int(b.rs.comparaison_2009_signif)} et {int(b.rs.double_diff_signif)} effets sur {int(b.rs.nb_indicateurs)} | rapport 4.2, `tables/03b_resume_methodes.csv` |
 | Tests multiples, institutions | {int(b.tmB.signif_5pc)} significatifs, {int(b.tmB.signif_apres_correction)} après correction | rapport 4.3, `tables/03d_tests_multiples.csv` |
-| Coût par équipement en plus, tout le budget compris | environ {mil(b.cc)} $ (95 % : {mil(b.cc_bas)} à {mil(b.cc_haut)} $) | rapport 4.4, `tables/03e_cout.csv` |
+| Coût par équipement en plus, frais au prorata | environ {mil(b.cc)} $ (95 % : {mil(b.cc_bas)} à {mil(b.cc_haut)} $) | rapport 4.4, `tables/03e_cout.csv` |
 
 ## 7. Six graphiques dont le titre dit le message
 
@@ -100,8 +100,8 @@ Six figures dans [`figures/`](figures) : effets par question, trois méthodes co
 ## 8. Ce que l'étude ne permet pas de dire
 
 - Deux districts d'un pays sortant d'une guerre, de 2005 à 2009 : le résultat vaut pour des villages semblables.
-- Effets mesurés à la fin du programme, un à deux ans après l'arrivée des fonds. La suite de 2016 est citée, pas recalculée ; 60 des 118 villages avaient reçu 1 300 dollars de plus à partir de 2010.
-- Coût approché : la part des frais est celle de tout le budget ; c'est un majorant pour les équipements. Sans le prix d'une construction directe, il ne dit pas si le programme est cher.
+- Effets mesurés à la fin du programme, un à deux ans après l'arrivée des fonds. La suite de 2016 est citée, pas recalculée ; une seconde phase (2010-2018, près de 3 millions de dollars) a donné 1 300 dollars de plus à 60 des 118 villages.
+- Coût approché : les frais sont répartis au prorata des subventions, qui couvrent aussi les circonscriptions. Sans le prix d'une construction directe, il ne dit pas si le programme est cher.
 - Cadre de résultats reconstruit ; fréquences, responsables et cibles proposés, pas ceux du programme.
 - L'article utilise une correction des tests multiples plus stricte (Westfall et Young) ; les conclusions sont les mêmes.
 

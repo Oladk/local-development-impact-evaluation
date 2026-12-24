@@ -65,6 +65,19 @@ for var in ["vdc", "trust_lc"]:
     e, _ = effet(var, v, cluster="village")
     check(f"Double différence sur « {var} », recalculée en Python", f"{tr.loc[var, 'double_difference']:.4f}", f"{e:.4f}", proche(e, tr.loc[var, "double_difference"], 1e-6))
 
+cout_complet = 4667 * 1918352 / 896000 / effet("nb_equip", v09e)[0]
+check("Coût par équipement, frais au prorata (budget 1 918 352 $ pour 896 000 $ de subventions)", f"{co.cout_complet_par_equipement:.0f}", f"{cout_complet:.0f}", proche(cout_complet, co.cout_complet_par_equipement, 0.5))
+h3 = ["petty", "betteroff", "assets", "quintile", "tot_sources", "bank_acct", "tot_petty", "tot_goods", "tot_newbiz", "income", "training", "newbiz", "sold_agric", "sold_other", "out_trader"]
+g = v09.copy()
+for x in h3:  # chaque indicateur en écarts-types des témoins, vide = moyenne de son groupe
+    t0 = g.loc[g.programme == 0, x]
+    z = (g[x] - t0.mean()) / t0.std()
+    g[x] = z.fillna(z[g.programme == 1].mean()).where(g.programme == 1, z.fillna(0))
+for nom, retires, ligne in [("complet", [], 0), ("sans compte ni formations", ["bank_acct", "training"], 2)]:
+    e, _ = effet("indice", g.assign(indice=g[[x for x in h3 if x not in retires]].mean(axis=1)))
+    attendu = pd.read_csv(T / "02d_economie_sensibilite.csv").effet[ligne]
+    check(f"Indice économique {nom}, recalculé en Python", f"{attendu:.3f}", f"{e:.3f}", proche(e, attendu, 1e-6))
+
 # 3. Résultats publiés retrouvés
 ix = pd.read_csv(T / "02b_indices_2009.csv")
 pan = pd.read_csv(T / "02c_indices_avec_2005.csv")

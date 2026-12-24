@@ -28,7 +28,7 @@ cadre <- tribble(
   "3. Effets", "Des ménages mieux équipés", "assets", "Score de biens des ménages",
     "Indice construit sur les biens possédés (vélo, téléphone, toit, etc.)", "score (0 = moyenne des villages)", "Enquête ménages",
     "Début, milieu, fin", "Équipe d'évaluation", "+0,3 écart-type",
-  "3. Effets", "Des revenus plus élevés", "income", "Revenu monétaire déclaré sur un an",
+  "3. Effets", "Des revenus plus élevés", "income", "Revenu monétaire déclaré sur un an (milliers de leones)",
     "Somme des trois principales sources de revenu citées", "milliers de leones par an", "Enquête ménages", "Début, milieu, fin", "Équipe d'évaluation", "À fixer après une mesure plus fiable",
   "4. Gouvernance locale", "Le village agit ensemble sans aide", "anycard", "Le village utilise un bon d'achat qui demande sa propre contribution",
     "Mise en situation réelle : 6 bons de matériaux à compléter par le village", "part des villages", "Activité observée par l'équipe",
